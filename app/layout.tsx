@@ -20,6 +20,7 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ahkosound.vercel.app"),
   title: {
     default: `${site.artistName} — ${site.motto}`,
     template: `%s · ${site.artistName}`,

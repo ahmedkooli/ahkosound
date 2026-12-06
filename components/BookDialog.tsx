@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { site } from "@/content";
+import { dict } from "@/content/i18n";
+import { useLang } from "./useLang";
 
 type Props = {
   open: boolean;
@@ -9,6 +11,7 @@ type Props = {
 };
 
 export function BookDialog({ open, onClose }: Props) {
+  const t = dict[useLang()].dialog;
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -40,7 +43,7 @@ export function BookDialog({ open, onClose }: Props) {
       >
         <button
           type="button"
-          aria-label="Close"
+          aria-label={t.close}
           onClick={onClose}
           className="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-line/40 hover:text-fg"
         >
@@ -50,17 +53,16 @@ export function BookDialog({ open, onClose }: Props) {
         </button>
 
         <p className="font-display text-xs uppercase tracking-widest2 text-accent">
-          Bookings
+          {t.eyebrow}
         </p>
         <h2
           id="book-dialog-title"
           className="mt-4 font-display text-2xl font-medium text-fg"
         >
-          Book a set
+          {t.title}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Available for DJ gigs — clubs, bars, listening rooms, private events.
-          Reach out with dates, venue, and a quick vibe check.
+          {t.text}
         </p>
 
         <div className="mt-6 flex flex-col gap-3">
@@ -70,13 +72,13 @@ export function BookDialog({ open, onClose }: Props) {
             rel="noreferrer"
             className="rounded-full bg-accent px-5 py-2.5 text-center font-display text-[11px] font-medium uppercase tracking-widest2 text-bg transition-colors hover:bg-accent-bright"
           >
-            DM on Instagram
+            {t.dm}
           </a>
           <a
-            href={`mailto:${site.bookingEmail}?subject=Booking%20request%20—%20Ahko`}
+            href={`mailto:${site.bookingEmail}?subject=${encodeURIComponent(t.emailSubject)}`}
             className="rounded-full border border-line px-5 py-2.5 text-center font-display text-[11px] font-medium uppercase tracking-widest2 text-fg transition-colors hover:border-accent hover:text-accent"
           >
-            Send me an email
+            {t.email}
           </a>
         </div>
       </div>

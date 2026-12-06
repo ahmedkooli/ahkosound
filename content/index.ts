@@ -66,11 +66,34 @@ export type DJSet = {
 export const sets: DJSet[] = [
   {
     title: "AHKO — Demo DJ Set",
-    subtitle: "UKG, HOUSE, GROOVE",
+    subtitle: "UKG, HOUSE, GROOVE · 30 MIN",
     platform: "soundcloud",
     url: "https://soundcloud.com/ahko26/ukg-house-groove",
   },
 ];
+
+// ───────────────────────────────────────────────────────────────────
+// 3b. DJ PHOTOS & VIDEOS
+//     Files go in `public/dj/`. The Videos section only shows once this
+//     list has at least one entry. `poster` is the still shown before play.
+// ───────────────────────────────────────────────────────────────────
+
+export type DJPhoto = { src: string; alt: string };
+
+export const djPortrait: DJPhoto = {
+  src: "/dj/portrait.jpg",
+  alt: "Ahko behind the decks",
+};
+
+export const djPhotos: DJPhoto[] = [
+  { src: "/dj/outdoor.jpg", alt: "Ahko playing an outdoor set" },
+  { src: "/dj/festival.jpg", alt: "Ahko playing vinyl at a festival" },
+  { src: "/hero.jpg", alt: "Ahko" },
+];
+
+export type DJVideo = { src: string; poster?: string };
+
+export const djVideos: DJVideo[] = [];
 
 // ───────────────────────────────────────────────────────────────────
 // 4. RELEASES
