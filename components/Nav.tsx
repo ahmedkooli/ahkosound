@@ -14,7 +14,7 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/80 backdrop-blur">
-      <nav className="flex items-center justify-between gap-3 px-4 py-3 md:px-10 md:py-4">
+      <nav className="flex items-center justify-between gap-2 px-4 py-3 md:px-10 md:py-4">
         <Link
           href={localPath(lang, "/")}
           aria-label="Ahko — home"
@@ -38,7 +38,7 @@ export function Nav() {
             href={localPath(lang, "/")}
             role="tab"
             aria-selected={!isDj}
-            className={`relative z-10 px-4 py-1 text-center font-display text-[11px] font-medium uppercase tracking-widest2 transition-colors ${
+            className={`relative z-10 px-2.5 py-1 text-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors md:px-4 md:tracking-widest2 ${
               isDj ? "text-muted hover:text-fg" : "text-bg"
             }`}
           >
@@ -48,7 +48,7 @@ export function Nav() {
             href={localPath(lang, "/dj")}
             role="tab"
             aria-selected={isDj}
-            className={`relative z-10 px-4 py-1 text-center font-display text-[11px] font-medium uppercase tracking-widest2 transition-colors ${
+            className={`relative z-10 px-2.5 py-1 text-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors md:px-4 md:tracking-widest2 ${
               isDj ? "text-bg" : "text-muted hover:text-fg"
             }`}
           >
@@ -56,10 +56,10 @@ export function Nav() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <div
             aria-label="Language"
-            className="flex font-display text-[11px] uppercase tracking-widest2"
+            className="flex font-display text-[11px] uppercase tracking-[0.14em] md:tracking-widest2"
           >
             {langs.map((l, i) => (
               <span key={l} className="flex items-center">

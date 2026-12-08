@@ -91,9 +91,26 @@ export const djPhotos: DJPhoto[] = [
   { src: "/hero.jpg", alt: "Ahko" },
 ];
 
-export type DJVideo = { src: string; poster?: string };
+// Short silent loops (3:4, ~6 s). Keep it to three so the page stays light.
+export type DJVideo = { src: string; poster: string; alt: string };
 
-export const djVideos: DJVideo[] = [];
+export const djVideos: DJVideo[] = [
+  {
+    src: "/dj/video/night.mp4",
+    poster: "/dj/video/night.jpg",
+    alt: "Ahko mixing at a house party",
+  },
+  {
+    src: "/dj/video/crowd.mp4",
+    poster: "/dj/video/crowd.jpg",
+    alt: "The crowd in front of the decks",
+  },
+  {
+    src: "/dj/video/daylight.mp4",
+    poster: "/dj/video/daylight.jpg",
+    alt: "Ahko mixing an outdoor set",
+  },
+];
 
 // ───────────────────────────────────────────────────────────────────
 // 4. RELEASES

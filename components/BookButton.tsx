@@ -13,7 +13,7 @@ const styles: Record<NonNullable<Props["variant"]>, string> = {
     "rounded-full bg-accent px-5 py-2 text-xs font-medium uppercase tracking-widest2 text-bg transition-colors hover:bg-accent-bright",
   secondary:
     "rounded-full border border-line px-5 py-2 text-xs font-medium uppercase tracking-widest2 text-fg transition-colors hover:border-accent hover:text-accent",
-  nav: "rounded-full bg-accent px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-widest2 text-bg transition-colors hover:bg-accent-bright",
+  nav: "rounded-full bg-accent px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] md:px-4 md:tracking-widest2 text-bg transition-colors hover:bg-accent-bright",
 };
 
 export function BookButton({ variant = "primary", children = "Book me" }: Props) {

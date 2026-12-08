@@ -5,6 +5,7 @@ import { SectionTracker } from "@/components/SectionTracker";
 import { SoundCloudEmbed } from "@/components/SoundCloudEmbed";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { BookButton } from "@/components/BookButton";
+import { LoopVideo } from "@/components/LoopVideo";
 import {
   djPhotos,
   djPortrait,
@@ -126,17 +127,14 @@ export function DjPage({ lang }: { lang: Lang }) {
         <section id="videos" className="px-6 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-6xl">
             <SectionHeading eyebrow={t.videosEyebrow} title={t.videosTitle} />
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
               {djVideos.map((video) => (
-                <video
+                <div
                   key={video.src}
-                  src={video.src}
-                  poster={video.poster}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="aspect-[9/16] w-full rounded-sm border border-line bg-elev object-cover"
-                />
+                  className="relative aspect-[3/4] w-[72%] shrink-0 snap-center overflow-hidden rounded-sm bg-elev sm:w-auto"
+                >
+                  <LoopVideo {...video} />
+                </div>
               ))}
             </div>
           </div>
